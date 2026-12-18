@@ -33,8 +33,15 @@ export function registerJobTools(server: McpServer): void {
           for (const a of Array.from(document.querySelectorAll<HTMLAnchorElement>("a[href*='/jobs/']"))) {
             const m = /\/jobs\/(\d+)/.exec(a.href);
             if (!m || seen.has(m[1])) continue;
-            let box: HTMLElement | null = a;
-            for (let i = 0; i < 4 && box?.parentElement; i++) box = box.parentElement;
+            // Climb to the largest ancestor that still holds only this job's link.
+            const idsIn = (el: Element) =>
+              new Set(Array.from(el.querySelectorAll<HTMLAnchorElement>("a[href*='/jobs/']")).map((x) => /\/jobs\/(\d+)/.exec(x.href)?.[1]));
+            let box: HTMLElement = a;
+            while (box.parentElement && box.parentElement !== document.body) {
+              const ids = idsIn(box.parentElement);
+              if (ids.size > 1) break;
+              box = box.parentElement;
+            }
             seen.set(m[1], {
               id: m[1],
               url: a.href.split("?")[0],
