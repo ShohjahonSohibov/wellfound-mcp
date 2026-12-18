@@ -15,7 +15,9 @@ interface Field {
 
 /** Visible text fields inside the application dialog (or the page form as fallback). */
 async function readFields(page: Page): Promise<{ scopeSel: string; fields: Field[] }> {
-  const scopeSel = (await page.locator("[role=dialog]").count()) > 0 ? "[role=dialog]" : "form";
+  // Wellfound renders several [role=dialog] nodes and the first is empty: pick the one with fields.
+  const dialogSel = "[role=dialog]:has(textarea), [role=dialog]:has(input[type=text])";
+  const scopeSel = (await page.locator(dialogSel).count()) > 0 ? dialogSel : "form:has(textarea)";
   const fields = await page.evaluate((sel) => {
     const root = document.querySelector(sel);
     if (!root) return [];
@@ -83,15 +85,19 @@ export function registerApplyTools(server: McpServer, store: Store): void {
           return fail("clicked Apply but found no form fields (external ATS or layout changed)", { screenshot: shot });
         }
 
-        // First textarea is the note to the team; every other field is a screening question.
-        const noteIdx = fields.findIndex((f) => f.kind === "textarea");
-        const plan = fields.map((f, i) => {
-          if (i === noteIdx) return { ...f, value: message, source: "note" as const };
+        // Every field is a question (often the company's own, e.g. "What interests you about ...?").
+        // Answer from profile.json rules first; the first unmatched textarea gets the note.
+        let noteUsed = false;
+        const plan = fields.map((f) => {
           const a = matchAnswer(f.question, profile.answers);
-          return { ...f, value: a, source: a === null ? ("missing" as const) : ("profile" as const) };
+          if (a !== null) return { ...f, value: a, source: "profile" as const };
+          if (f.kind === "textarea" && !noteUsed && message.trim() !== "") {
+            noteUsed = true;
+            return { ...f, value: message, source: "note" as const };
+          }
+          return { ...f, value: null, source: "missing" as const };
         });
         const missing = plan.filter((p) => p.source === "missing").map((p) => p.question);
-        const noNote = noteIdx >= 0 && message.trim() === "";
 
         const summary = {
           id,
@@ -102,10 +108,10 @@ export function registerApplyTools(server: McpServer, store: Store): void {
         };
 
         if (!confirm) {
-          return ok({ status: "dry_run", would_submit: missing.length === 0 && !noNote, missing_answers: missing, missing_note: noNote, ...summary });
+          return ok({ status: "dry_run", would_submit: missing.length === 0, missing_answers: missing, ...summary });
         }
-        if (missing.length > 0 || noNote) {
-          return ok({ status: "needs_input", missing_answers: missing, missing_note: noNote, ...summary });
+        if (missing.length > 0) {
+          return ok({ status: "needs_input", missing_answers: missing, ...summary });
         }
 
         const scope = page.locator(scopeSel).first();

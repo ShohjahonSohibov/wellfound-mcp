@@ -2,7 +2,16 @@
 
 A local [MCP](https://modelcontextprotocol.io) server for **job seekers on Wellfound**: search jobs, apply, keep a ledger of what you applied to, and update your profile and resume. Works with Claude Desktop, Claude Code, Cursor and any MCP client that supports stdio.
 
-> **Status: experimental (v0.1).** Wellfound has no public API, so this drives a real Chromium browser with Playwright. The unit-tested parts are the guards and the local ledger. The page-driving code (search parsing, the apply form, profile and resume pages) was written without access to a logged-in Wellfound account and **has not been verified end to end**. Expect selectors to need fixing. Issues and PRs welcome.
+> **Status: experimental (v0.1).** Wellfound has no public API, so this drives a real Chromium browser with Playwright.
+>
+> | Part | Status |
+> |---|---|
+> | `search_jobs`, `get_job` | Verified against live pages (Dec 2026) |
+> | `apply_to_job` form detection (dry run) | Selectors checked against the real application modal; **a real submit has not been run** |
+> | `update_profile`, `upload_resume` | **Unverified**: page URL and selectors are guesses |
+> | Guards and ledger | Unit-tested |
+>
+> Expect selectors to need fixing as Wellfound changes its frontend. Issues and PRs welcome.
 
 ## Why it is built this way
 
