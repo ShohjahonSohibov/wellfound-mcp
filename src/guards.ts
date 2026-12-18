@@ -52,9 +52,9 @@ export function jitterMs(base: number, rand: () => number = Math.random): number
   return Math.round(base + rand() * base * 0.5);
 }
 
-const ALLOWED_RESUME = /\.(pdf|docx?)$/i;
+const ALLOWED_RESUME = /\.(pdf|docx?|txt)$/i;
 export function isAllowedResume(path: string, sizeBytes: number): string | null {
-  if (!ALLOWED_RESUME.test(path)) return "resume must be .pdf, .doc or .docx";
+  if (!ALLOWED_RESUME.test(path)) return "resume must be .pdf, .doc, .docx or .txt";
   if (sizeBytes <= 0) return "resume file is empty";
   if (sizeBytes > 10 * 1024 * 1024) return "resume file is larger than 10 MB";
   return null;

@@ -8,7 +8,7 @@ A local [MCP](https://modelcontextprotocol.io) server for **job seekers on Wellf
 > |---|---|
 > | `search_jobs`, `get_job` | Verified against live pages (Dec 2026) |
 > | `apply_to_job` form detection (dry run) | Selectors checked against the real application modal; **a real submit has not been run** |
-> | `update_profile`, `upload_resume` | **Unverified**: page URL and selectors are guesses |
+> | `update_profile`, `upload_resume` | Dry-run selectors checked against the live pages (bio and "what I've built" textareas; the Resume / CV page input). **Saving and uploading have not been run**, and the profile page shows no Save button until text changes, so the save step is unconfirmed |
 > | Guards and ledger | Unit-tested |
 >
 > Expect selectors to need fixing as Wellfound changes its frontend. Issues and PRs welcome.
@@ -31,8 +31,8 @@ A local [MCP](https://modelcontextprotocol.io) server for **job seekers on Wellf
 | `get_job` | Full description, Apply button present? | no |
 | `apply_to_job` | Dry run, or submit with `confirm: true` | only with confirm |
 | `list_applications` | Local ledger of what was submitted | no |
-| `update_profile` (experimental) | Headline and about text | only with confirm |
-| `upload_resume` (experimental) | .pdf/.doc/.docx up to 10 MB | only with confirm |
+| `update_profile` (experimental) | `bio` (max 160) and `what_ive_built` (max 1000) | only with confirm |
+| `upload_resume` (experimental) | .pdf/.doc/.docx/.txt up to 10 MB; **replaces** your current resume | only with confirm |
 
 ## Install
 
@@ -84,7 +84,8 @@ Each key in `answers` is a case-insensitive regex matched against the screening 
 | Variable | Default | Purpose |
 |---|---|---|
 | `WELLFOUND_MCP_HOME` | `~/.wellfound-mcp` | browser profile, ledger, screenshots, profile.json |
-| `WELLFOUND_PROFILE_URL` | `https://wellfound.com/profile/edit` | page used by `update_profile` and `upload_resume` |
+| `WELLFOUND_PROFILE_URL` | `https://wellfound.com/profile/edit` | page used by `update_profile` |
+| `WELLFOUND_RESUME_URL` | `https://wellfound.com/profile/edit/resume` | page used by `upload_resume` |
 
 ## Risks, read before use
 
