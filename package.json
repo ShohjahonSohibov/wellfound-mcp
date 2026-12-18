@@ -1,0 +1,42 @@
+{
+  "name": "wellfound-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP server for job seekers on Wellfound: search jobs, apply (dry-run by default), manage profile and resume. Experimental.",
+  "type": "module",
+  "bin": {
+    "wellfound-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test": "tsc -p tsconfig.json && node --test \"dist/**/*.test.js\""
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "wellfound",
+    "jobs",
+    "job-search",
+    "playwright"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "playwright": "^1.66.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

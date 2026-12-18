@@ -1,0 +1,17 @@
+wellfound-mcp
+Copyright (c) 2026 ShohjahonSohibov, MIT License (see LICENSE).
+
+This project is an independent, clean-room implementation. No source code was
+copied from the projects below. Their public designs informed which tools a
+job-seeker MCP for Wellfound should offer:
+
+- smart-job-apply-mcp (MIT, godikemahesh): idea of a local duplicate-application
+  ledger and a standing-answers profile file.
+  https://github.com/godikemahesh/smart-job-apply-mcp
+- wellfound-mcp-worker (MIT, chintu4): idea of an explicit disconnect tool.
+  https://github.com/chintu4/wellfound-mcp-worker
+- wellfound_mcp (prasadrawas): idea of a small, action-oriented tool surface.
+  https://github.com/prasadrawas/wellfound_mcp
+
+Not affiliated with or endorsed by Wellfound or any of the projects above.
+"Wellfound" and "AngelList" are trademarks of their respective owners.
