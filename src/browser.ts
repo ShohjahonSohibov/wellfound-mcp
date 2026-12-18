@@ -14,6 +14,8 @@ export async function getContext(headless = true): Promise<BrowserContext> {
   ensureDirs();
   ctx = await chromium.launchPersistentContext(browserDir, {
     headless,
+    // WELLFOUND_BROWSER_CHANNEL=chrome uses your installed Google Chrome instead of Playwright's Chromium.
+    channel: process.env.WELLFOUND_BROWSER_CHANNEL || undefined,
     viewport: { width: 1280, height: 900 },
   });
   ctxHeadless = headless;
@@ -67,6 +69,7 @@ export async function interactiveLogin(waitSeconds: number): Promise<boolean> {
   const c = await getContext(false);
   const page = await c.newPage();
   await page.goto("https://wellfound.com/login", { waitUntil: "domcontentloaded" });
+  await page.bringToFront().catch(() => undefined);
   const deadline = Date.now() + waitSeconds * 1000;
   let ok = false;
   while (Date.now() < deadline) {
