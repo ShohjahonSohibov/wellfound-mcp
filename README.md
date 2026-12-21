@@ -7,7 +7,7 @@ A local [MCP](https://modelcontextprotocol.io) server for **job seekers on Wellf
 > | Part | Status |
 > |---|---|
 > | `search_jobs`, `get_job` | Verified against live pages (Dec 2026) |
-> | `apply_to_job` form detection (dry run) | Selectors checked against the real application modal; **a real submit has not been run** |
+> | `apply_to_job` form detection (dry run) | Selectors checked against the real application modal. The same modal flow was run by hand in a logged-in browser (submit shows **Scheduled** with a ~5 min Undo, then Pending); **the server's own submit path has not been run**. Forms with radio buttons, selects or relocation/location blocks are not handled: the tool aborts and reports them instead of guessing |
 > | `update_profile`, `upload_resume` | Dry-run selectors checked against the live pages (bio and "what I've built" textareas; the Resume / CV page input). **Saving and uploading have not been run**, and the profile page shows no Save button until text changes, so the save step is unconfirmed |
 > | Guards and ledger | Unit-tested |
 >
